@@ -1,0 +1,43 @@
+package factory;
+
+import com.microsoft.playwright.*;
+import config.ConfigReader;
+
+public class PlaywrightFactory {
+
+    Playwright playwright;
+    Browser browser;
+    BrowserContext context;
+    Page page;
+
+    public Page initDriver (){
+    String browserName = ConfigReader.get("browser");
+    boolean headless = Boolean.parseBoolean(ConfigReader.get("headless"));
+        playwright = Playwright.create();
+        BrowserType.LaunchOptions options = new BrowserType.LaunchOptions().setHeadless(headless);
+        System.out.println("Launching browser: " + browserName);
+        if(browserName.equalsIgnoreCase("firefox")){
+            browser = playwright.firefox().launch(options);
+        }
+        else if(browserName.equalsIgnoreCase("webkit")){
+            browser = playwright.webkit().launch(options);
+        }
+        else if(browserName.equalsIgnoreCase("chromium")){
+            browser = playwright.chromium().launch(options);
+        }
+        else{
+            throw new IllegalArgumentException("Unknown browser:" +browserName);
+        }
+        context = browser.newContext();
+        page = context.newPage();
+        page.navigate(ConfigReader.get("baseUrl"));
+        return page;
+    }
+
+    public void closeBrowser(){
+        if(page!=null) page.close();
+        if(context!=null) context.close();
+        if(browser!=null) browser.close();
+        if(playwright!=null) playwright.close();
+    }
+}
