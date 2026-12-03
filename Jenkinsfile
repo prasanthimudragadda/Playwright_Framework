@@ -5,7 +5,7 @@ pipeline{
     }
 
     triggers{
-        pollSCM('H/5 * * *')
+        pollSCM('H/5 * * * *')
         cron('H 2 * * *')
     }
 
@@ -21,14 +21,14 @@ pipeline{
         }
         stage('Run Tests'){
             steps{
-                sh "mvn clean test -Dheadless=true -Dbrowser=$(params.BROWSER)"
+                sh "mvn clean test -Dheadless=true -Dbrowser=${params.BROWSER}"
             }
         }
     }
     post{
         always{
             junit 'target/surefire-reports/junitreports/*.xml'
-                              archiveArtifacts artifacts: 'reports/**, screenshots/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'reports/**, screenshots/**', allowEmptyArchive: true
         }
     }
 }
