@@ -28,7 +28,7 @@ pipeline{
     post{
         always{
             junit 'target/surefire-reports/junitreports/*.xml'
-            archiveArtifacts artifacts: 'reports/**, screenshots/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'reports/**, screenshots/**, traces/**', allowEmptyArchive: true
         }
     }
 }

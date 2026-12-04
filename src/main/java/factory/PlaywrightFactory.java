@@ -3,6 +3,8 @@ package factory;
 import com.microsoft.playwright.*;
 import config.ConfigReader;
 
+import java.nio.file.Paths;
+
 public class PlaywrightFactory {
 
     Playwright playwright;
@@ -29,6 +31,8 @@ public class PlaywrightFactory {
             throw new IllegalArgumentException("Unknown browser:" +browserName);
         }
         context = browser.newContext();
+        context.tracing().start(new Tracing.StartOptions()
+                .setScreenshots(true).setSnapshots(true).setSources(false));
         page = context.newPage();
         page.navigate(ConfigReader.get("baseUrl"));
         return page;
@@ -40,4 +44,15 @@ public class PlaywrightFactory {
         if(browser!=null) browser.close();
         if(playwright!=null) playwright.close();
     }
-}
+
+    public void stopTracing(String path){
+        if(context==null) return;
+        if(path!=null){
+            context.tracing().stop(new Tracing.StopOptions().setPath(Paths.get(path)));
+        }
+        else{
+            context.tracing().stop();
+        }
+        }
+    }
+

@@ -2,6 +2,7 @@ package base;
 
 import com.microsoft.playwright.Page;
 import factory.PlaywrightFactory;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import pages.*;
@@ -28,7 +29,15 @@ public class BaseTest {
     }
 
     @AfterMethod(alwaysRun = true)
-    public void tearDown(){
+    public void tearDown(ITestResult result){
+        if(result.getStatus()==ITestResult.FAILURE){
+            String tracePath = "traces/"+result.getName()+"-"+System.currentTimeMillis()+".zip";
+            factory.stopTracing(tracePath);
+            System.out.println("Trace saved"+tracePath);
+        }
+        else{
+            factory.stopTracing(null);
+        }
         factory.closeBrowser();
     }
 

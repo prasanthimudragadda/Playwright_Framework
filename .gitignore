@@ -11,6 +11,7 @@ target/
 *.ipr
 screenshots/
 reports/
+traces/
 
 ### Eclipse ###
 .apt_generated
