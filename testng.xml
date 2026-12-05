@@ -10,6 +10,8 @@
             <class name="tests.SearchTest"/>
             <class name="tests.CartTest"/>
             <class name="tests.RegisterTest"/>
+            <class name="tests.ApiTest"/>
+            <class name="tests.AccountTest"/>
         </classes>
 
     </test>

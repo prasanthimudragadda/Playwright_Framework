@@ -11,6 +11,9 @@ built with **Playwright (Java)**, **TestNG** and **Maven**.
 - Data-driven tests with `@DataProvider`
 - Screenshots on failure + ExtentReports HTML report
 - Retry analyzer (one retry, logged)
+- Playwright tracing on failure (open zip at https://trace.playwright.dev)
+- Jenkins CI: Declarative Jenkinsfile, browser parameter, Git polling, nightly run
+- API tests with Playwright APIRequestContext (search, login with token, invalid login)
 
 ## Run
     mvn clean test
@@ -19,3 +22,4 @@ built with **Playwright (Java)**, **TestNG** and **Maven**.
 ## Reports
 - HTML report: `reports/ExtentReport.html`
 - Failure screenshots: `screenshots/`
+- Failure traces: `traces/`

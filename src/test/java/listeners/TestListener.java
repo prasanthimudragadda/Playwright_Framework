@@ -36,13 +36,16 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
-        BaseTest baseTest = (BaseTest) result.getInstance();
-        Page page = baseTest.getPage();
-        String path = "screenshots/" + result.getName() + "-" + System.currentTimeMillis() + ".png";
-        page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get(path)).setFullPage(true));
-        System.out.println("Screenshot saved: " + path);
         test.get().fail(result.getThrowable());
-        test.get().addScreenCaptureFromPath("../" + path);
+
+        if(result.getInstance() instanceof BaseTest) {
+            BaseTest baseTest = (BaseTest) result.getInstance();
+            Page page = baseTest.getPage();
+            String path = "screenshots/" + result.getName() + "-" + System.currentTimeMillis() + ".png";
+            page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get(path)).setFullPage(true));
+            System.out.println("Screenshot saved: " + path);
+            test.get().addScreenCaptureFromPath("../" + path);
+        }
 
     }
 

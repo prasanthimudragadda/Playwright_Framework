@@ -12,6 +12,7 @@ target/
 screenshots/
 reports/
 traces/
+auth/
 
 ### Eclipse ###
 .apt_generated
