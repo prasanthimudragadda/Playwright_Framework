@@ -1,7 +1,7 @@
 pipeline{
     agent any
     parameters{
-    choice(name:'SUITE', choices:['testng.xml, smoke.xml'], description: 'testng.xml= full regression', 'smoke.xml= smoke only')
+    choice(name:'SUITE', choices:['testng.xml', 'smoke.xml'], description: 'testng.xml= full regression, smoke.xml= smoke only')
         choice(name: 'BROWSER', choices:['chromium', 'firefox', 'webkit'], description: 'Browsers to run tests on')
 
     }
