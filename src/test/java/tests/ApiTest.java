@@ -21,14 +21,14 @@ public class ApiTest {
     Playwright playwright;
     APIRequestContext request;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void setUp(){
         playwright = Playwright.create();
         request = playwright.request().newContext(new APIRequest.NewContextOptions()
                 .setBaseURL(ConfigReader.get("apiUrl")));
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void searchProductApiTest(){
         APIResponse response = request.get("/products/search",
                 RequestOptions.create().setQueryParam("q", "Pliers"));
@@ -44,7 +44,7 @@ public class ApiTest {
         }
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void loginApiTest(){
         String email = ConfigReader.get("customerEmail");
         String password = ConfigReader.get("customerPassword");

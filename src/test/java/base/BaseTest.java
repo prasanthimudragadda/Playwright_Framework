@@ -20,7 +20,7 @@ public class BaseTest {
     protected static final String AUTH_FILE = "auth/customer.json";
 
 
-    @BeforeSuite
+    @BeforeSuite(alwaysRun = true)
     public void createLoginState(){
         PlaywrightFactory loginFactory = new PlaywrightFactory();
         Page loginPageTab = loginFactory.initDriver();
@@ -30,7 +30,7 @@ public class BaseTest {
         loginFactory.saveLoginState(AUTH_FILE);
         loginFactory.closeBrowser();
     }
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp(){
         factory = new PlaywrightFactory();
         if(needsLogin()){

@@ -1,7 +1,9 @@
 pipeline{
     agent any
     parameters{
+    choice(name:'SUITE', choices:['testng.xml, smoke.xml'], description: 'testng.xml= full regression', 'smoke.xml= smoke only')
         choice(name: 'BROWSER', choices:['chromium', 'firefox', 'webkit'], description: 'Browsers to run tests on')
+
     }
 
     triggers{
@@ -21,7 +23,7 @@ pipeline{
         }
         stage('Run Tests'){
             steps{
-                sh "mvn clean test -Dheadless=true -Dbrowser=${params.BROWSER}"
+                sh "mvn clean test -Dheadless=true -Dbrowser=${params.BROWSER} -DsuiteXmlFile=${params.SUITE}"
             }
         }
     }

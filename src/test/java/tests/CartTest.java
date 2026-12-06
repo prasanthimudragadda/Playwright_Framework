@@ -5,7 +5,7 @@ import org.testng.annotations.Test;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class CartTest extends BaseTest {
-    @Test
+    @Test(groups = "smoke")
     public void addProductToCart(){
         homePage.searchFor("Thor Hammer");
         assertThat(homePage.getSearchCaption()).containsText("Thor Hammer");

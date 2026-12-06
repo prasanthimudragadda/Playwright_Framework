@@ -1,6 +1,6 @@
 # Toolshop Playwright Framework
 
-UI test automation framework for https://practicesoftwaretesting.com
+UI and API test automation framework for https://practicesoftwaretesting.com
 built with **Playwright (Java)**, **TestNG** and **Maven**.
 
 ## Features
@@ -14,6 +14,7 @@ built with **Playwright (Java)**, **TestNG** and **Maven**.
 - Playwright tracing on failure (open zip at https://trace.playwright.dev)
 - Jenkins CI: Declarative Jenkinsfile, browser parameter, Git polling, nightly run
 - API tests with Playwright APIRequestContext (search, login with token, invalid login)
+- Login reuse with storageState (log in once in @BeforeSuite, opt in per test class)
 
 ## Run
     mvn clean test

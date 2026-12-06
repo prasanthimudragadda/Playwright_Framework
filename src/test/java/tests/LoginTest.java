@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
 
-    @Test
+    @Test(groups = "smoke")
     public void validLoginTest() {
         homePage.clickSignIn();
         loginPage.login(ConfigReader.get("customerEmail"), ConfigReader.get("customerPassword"));

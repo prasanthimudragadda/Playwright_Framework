@@ -10,7 +10,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 public class SearchTest extends BaseTest {
 
-    @Test
+    @Test(groups = "smoke")
     public void searchProductsTest(){
         homePage.searchFor("Pliers");
         assertThat(homePage.getSearchCaption()).containsText("Pliers");

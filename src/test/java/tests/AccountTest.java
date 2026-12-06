@@ -11,7 +11,7 @@ public class AccountTest extends BaseTest {
         return true;
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void openAccountWithoutLogin(){
         page.navigate(ConfigReader.get("baseUrl")+"/account");
         Assert.assertEquals(accountPage.getPageTitle(), "My account");
